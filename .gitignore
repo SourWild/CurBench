@@ -18,4 +18,6 @@ wrapper.py
 scripts
 copy.py
 delete.py
-read.py
+read.pyexamples/data/cifar-10-python.tar.gz
+data/tiny-imagenet-200.zip
+data/cifar-10-batches-py/
