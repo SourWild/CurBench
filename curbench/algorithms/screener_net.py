@@ -65,9 +65,9 @@ class ScreenerNet(BaseCL):
 
 
 class ScreenerNetTrainer(BaseTrainer):
-    def __init__(self, data_name, net_name, gpu_index, num_epochs, random_seed, M):
+    def __init__(self, data_name, net_name, gpu_index, num_epochs, random_seed, M, data_root=None):
         
         cl = ScreenerNet(M)
 
         super(ScreenerNetTrainer, self).__init__(
-            data_name, net_name, gpu_index, num_epochs, random_seed, cl)
+            data_name, net_name, gpu_index, num_epochs, random_seed, cl, data_root=data_root)

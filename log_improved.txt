@@ -1,0 +1,618 @@
+✓ Auto-detected data root: data/tiny-imagenet-200
+
+================================================================================
+🚀 Improved Vanilla AGI-ELO with Anti-Overfitting
+================================================================================
+Dataset: tinyimagenet
+Network: resnet18
+Epochs: 200
+Batch size: 50
+
+📚 Curriculum Settings:
+  - Initial coverage (p0): 0.7 (↑ from 0.3)
+  - Full coverage schedule: 0.3 (↓ from 0.5)
+  - Block size: 2000 (↓ from 5000)
+  - Per-class curriculum: True
+  - Class interleaving: True
+
+🛡️  Anti-Overfitting Techniques:
+  - Label smoothing: 0.1
+  - Early stopping patience: 20
+================================================================================
+
+📊 Loading AGI-ELO ratings...
+Loaded 100000 ratings
+Rating range: [610.3, 2019.6]
+
+🔧 Initializing BaseTrainer...
+
+✨ Applying Label Smoothing (α=0.1)...
+
+🗂️  Building filename to index mapping...
+✓ Found 90000 images in training subset
+
+📚 Building improved curriculum...
+✓ Found 200 classes
+✓ Interleaved 90000 samples across 200 classes
+
+🎲 Applying block shuffling (block_size=2000)...
+✓ Created 45 blocks
+Epoch 0: coverage=0.700, n_samples=62999
+Epoch 1: coverage=0.705, n_samples=63450
+Epoch 2: coverage=0.710, n_samples=63900
+Epoch 3: coverage=0.715, n_samples=64350
+Epoch 4: coverage=0.720, n_samples=64800
+Epoch 20: coverage=0.800, n_samples=72000
+Epoch 40: coverage=0.900, n_samples=81000
+Epoch 60: coverage=1.000, n_samples=90000
+Epoch 80: coverage=1.000, n_samples=90000
+Epoch 100: coverage=1.000, n_samples=90000
+Epoch 120: coverage=1.000, n_samples=90000
+Epoch 140: coverage=1.000, n_samples=90000
+Epoch 160: coverage=1.000, n_samples=90000
+Epoch 180: coverage=1.000, n_samples=90000
+
+================================================================================
+🎯 Starting Improved Curriculum Training with Anti-Overfitting
+================================================================================
+
+
+=== Epoch 1/200 ===
+Batch 0/1260, Loss: 5.4433
+Batch 200/1260, Loss: 5.1755
+Batch 400/1260, Loss: 4.6600
+Batch 600/1260, Loss: 4.7257
+Batch 800/1260, Loss: 4.2348
+Batch 1000/1260, Loss: 4.1948
+Batch 1200/1260, Loss: 4.3108
+📈 Train Loss: 4.6803, Train Acc: 7.51%
+📊 Valid Acc: 12.50% (Best: 0.00%)
+✨ New best validation accuracy!
+
+=== Epoch 2/200 ===
+Batch 0/1269, Loss: 4.1795
+Batch 200/1269, Loss: 4.0850
+Batch 400/1269, Loss: 4.1637
+Batch 600/1269, Loss: 4.2052
+Batch 800/1269, Loss: 3.6948
+Batch 1000/1269, Loss: 3.8214
+Batch 1200/1269, Loss: 3.6685
+📈 Train Loss: 4.0789, Train Acc: 16.71%
+📊 Valid Acc: 20.78% (Best: 12.50%)
+✨ New best validation accuracy!
+
+=== Epoch 3/200 ===
+Batch 0/1278, Loss: 3.8087
+Batch 200/1278, Loss: 3.9070
+Batch 400/1278, Loss: 3.3845
+Batch 600/1278, Loss: 3.5936
+Batch 800/1278, Loss: 3.5576
+Batch 1000/1278, Loss: 3.9308
+Batch 1200/1278, Loss: 3.4603
+📈 Train Loss: 3.7613, Train Acc: 23.12%
+📊 Valid Acc: 24.88% (Best: 20.78%)
+✨ New best validation accuracy!
+
+=== Epoch 4/200 ===
+Batch 0/1287, Loss: 3.9570
+Batch 200/1287, Loss: 3.5124
+Batch 400/1287, Loss: 3.5058
+Batch 600/1287, Loss: 3.4975
+Batch 800/1287, Loss: 3.4235
+Batch 1000/1287, Loss: 3.3935
+Batch 1200/1287, Loss: 3.6199
+📈 Train Loss: 3.5299, Train Acc: 28.24%
+📊 Valid Acc: 28.05% (Best: 24.88%)
+✨ New best validation accuracy!
+
+=== Epoch 5/200 ===
+Batch 0/1296, Loss: 3.5863
+Batch 200/1296, Loss: 3.2776
+Batch 400/1296, Loss: 3.2401
+Batch 600/1296, Loss: 3.5735
+Batch 800/1296, Loss: 3.2569
+Batch 1000/1296, Loss: 3.8373
+Batch 1200/1296, Loss: 3.5863
+📈 Train Loss: 3.3473, Train Acc: 32.49%
+📊 Valid Acc: 31.84% (Best: 28.05%)
+✨ New best validation accuracy!
+
+=== Epoch 6/200 ===
+Batch 0/1305, Loss: 3.3729
+Batch 200/1305, Loss: 3.3943
+Batch 400/1305, Loss: 3.1032
+Batch 600/1305, Loss: 3.2257
+Batch 800/1305, Loss: 3.3256
+Batch 1000/1305, Loss: 3.2809
+Batch 1200/1305, Loss: 3.1618
+📈 Train Loss: 3.2021, Train Acc: 35.90%
+📊 Valid Acc: 34.84% (Best: 31.84%)
+✨ New best validation accuracy!
+
+=== Epoch 7/200 ===
+Batch 0/1314, Loss: 3.0592
+Batch 200/1314, Loss: 2.9944
+Batch 400/1314, Loss: 3.0020
+Batch 600/1314, Loss: 2.6928
+Batch 800/1314, Loss: 3.0551
+Batch 1000/1314, Loss: 2.9720
+Batch 1200/1314, Loss: 2.8324
+📈 Train Loss: 3.0716, Train Acc: 38.94%
+📊 Valid Acc: 36.19% (Best: 34.84%)
+✨ New best validation accuracy!
+
+=== Epoch 8/200 ===
+Batch 0/1323, Loss: 2.9679
+Batch 200/1323, Loss: 3.3205
+Batch 400/1323, Loss: 3.0146
+Batch 600/1323, Loss: 2.7524
+Batch 800/1323, Loss: 2.9882
+Batch 1000/1323, Loss: 3.1498
+Batch 1200/1323, Loss: 2.9398
+📈 Train Loss: 2.9584, Train Acc: 42.00%
+📊 Valid Acc: 37.04% (Best: 36.19%)
+✨ New best validation accuracy!
+
+=== Epoch 9/200 ===
+Batch 0/1332, Loss: 3.0943
+Batch 200/1332, Loss: 2.7517
+Batch 400/1332, Loss: 2.7430
+Batch 600/1332, Loss: 3.0831
+Batch 800/1332, Loss: 2.6613
+Batch 1000/1332, Loss: 2.7054
+Batch 1200/1332, Loss: 2.7733
+📈 Train Loss: 2.8564, Train Acc: 44.49%
+📊 Valid Acc: 38.16% (Best: 37.04%)
+✨ New best validation accuracy!
+
+=== Epoch 10/200 ===
+Batch 0/1341, Loss: 2.7276
+Batch 200/1341, Loss: 2.8221
+Batch 400/1341, Loss: 2.8823
+Batch 600/1341, Loss: 2.8668
+Batch 800/1341, Loss: 2.3045
+Batch 1000/1341, Loss: 2.9853
+Batch 1200/1341, Loss: 2.5868
+📈 Train Loss: 2.7576, Train Acc: 47.18%
+📊 Valid Acc: 40.66% (Best: 38.16%)
+✨ New best validation accuracy!
+
+=== Epoch 11/200 ===
+Batch 0/1350, Loss: 2.7727
+Batch 200/1350, Loss: 2.5437
+Batch 400/1350, Loss: 2.6266
+Batch 600/1350, Loss: 2.6791
+Batch 800/1350, Loss: 2.8242
+Batch 1000/1350, Loss: 2.8941
+Batch 1200/1350, Loss: 2.7972
+📈 Train Loss: 2.6701, Train Acc: 49.41%
+📊 Valid Acc: 41.56% (Best: 40.66%)
+✨ New best validation accuracy!
+
+=== Epoch 12/200 ===
+Batch 0/1359, Loss: 2.4829
+Batch 200/1359, Loss: 2.8788
+Batch 400/1359, Loss: 2.3686
+Batch 600/1359, Loss: 2.8057
+Batch 800/1359, Loss: 2.8068
+Batch 1000/1359, Loss: 2.4354
+Batch 1200/1359, Loss: 2.4941
+📈 Train Loss: 2.5889, Train Acc: 51.55%
+📊 Valid Acc: 43.27% (Best: 41.56%)
+✨ New best validation accuracy!
+
+=== Epoch 13/200 ===
+Batch 0/1368, Loss: 2.5944
+Batch 200/1368, Loss: 2.4919
+Batch 400/1368, Loss: 2.6281
+Batch 600/1368, Loss: 2.4319
+Batch 800/1368, Loss: 2.3537
+Batch 1000/1368, Loss: 2.5004
+Batch 1200/1368, Loss: 2.3270
+📈 Train Loss: 2.5086, Train Acc: 53.81%
+📊 Valid Acc: 41.70% (Best: 43.27%)
+⏳ Patience: 1/20
+
+=== Epoch 14/200 ===
+Batch 0/1377, Loss: 2.2731
+Batch 200/1377, Loss: 2.9684
+Batch 400/1377, Loss: 2.6857
+Batch 600/1377, Loss: 3.0563
+Batch 800/1377, Loss: 2.4988
+Batch 1000/1377, Loss: 2.0620
+Batch 1200/1377, Loss: 2.3880
+📈 Train Loss: 2.4338, Train Acc: 55.75%
+📊 Valid Acc: 42.18% (Best: 43.27%)
+⏳ Patience: 2/20
+
+=== Epoch 15/200 ===
+Batch 0/1386, Loss: 2.7872
+Batch 200/1386, Loss: 2.5499
+Batch 400/1386, Loss: 2.3014
+Batch 600/1386, Loss: 2.4216
+Batch 800/1386, Loss: 2.3937
+Batch 1000/1386, Loss: 2.4875
+Batch 1200/1386, Loss: 2.2047
+📈 Train Loss: 2.3637, Train Acc: 57.84%
+📊 Valid Acc: 43.19% (Best: 43.27%)
+⏳ Patience: 3/20
+
+=== Epoch 16/200 ===
+Batch 0/1395, Loss: 2.4723
+Batch 200/1395, Loss: 2.4225
+Batch 400/1395, Loss: 2.6059
+Batch 600/1395, Loss: 2.3068
+Batch 800/1395, Loss: 2.0540
+Batch 1000/1395, Loss: 2.2187
+Batch 1200/1395, Loss: 1.9739
+📈 Train Loss: 2.2989, Train Acc: 59.55%
+📊 Valid Acc: 44.17% (Best: 43.27%)
+✨ New best validation accuracy!
+
+=== Epoch 17/200 ===
+Batch 0/1404, Loss: 2.2898
+Batch 200/1404, Loss: 2.2100
+Batch 400/1404, Loss: 2.3429
+Batch 600/1404, Loss: 2.1676
+Batch 800/1404, Loss: 1.9627
+Batch 1000/1404, Loss: 2.2608
+Batch 1200/1404, Loss: 2.2314
+Batch 1400/1404, Loss: 3.4094
+📈 Train Loss: 2.2340, Train Acc: 61.56%
+📊 Valid Acc: 45.21% (Best: 44.17%)
+✨ New best validation accuracy!
+
+=== Epoch 18/200 ===
+Batch 0/1413, Loss: 2.3277
+Batch 200/1413, Loss: 1.9885
+Batch 400/1413, Loss: 2.2451
+Batch 600/1413, Loss: 2.1335
+Batch 800/1413, Loss: 2.0634
+Batch 1000/1413, Loss: 2.1083
+Batch 1200/1413, Loss: 1.9932
+Batch 1400/1413, Loss: 3.2579
+📈 Train Loss: 2.1706, Train Acc: 63.53%
+📊 Valid Acc: 44.09% (Best: 45.21%)
+⏳ Patience: 1/20
+
+=== Epoch 19/200 ===
+Batch 0/1422, Loss: 2.1252
+Batch 200/1422, Loss: 2.1681
+Batch 400/1422, Loss: 2.0267
+Batch 600/1422, Loss: 2.2848
+Batch 800/1422, Loss: 1.9802
+Batch 1000/1422, Loss: 2.0549
+Batch 1200/1422, Loss: 2.0467
+Batch 1400/1422, Loss: 2.8658
+📈 Train Loss: 2.1108, Train Acc: 65.23%
+📊 Valid Acc: 43.78% (Best: 45.21%)
+⏳ Patience: 2/20
+
+=== Epoch 20/200 ===
+Batch 0/1431, Loss: 2.1531
+Batch 200/1431, Loss: 2.0822
+Batch 400/1431, Loss: 1.8461
+Batch 600/1431, Loss: 2.0316
+Batch 800/1431, Loss: 1.9721
+Batch 1000/1431, Loss: 2.0950
+Batch 1200/1431, Loss: 1.8913
+Batch 1400/1431, Loss: 3.0987
+📈 Train Loss: 2.0501, Train Acc: 67.11%
+📊 Valid Acc: 44.76% (Best: 45.21%)
+⏳ Patience: 3/20
+
+=== Epoch 21/200 ===
+Batch 0/1440, Loss: 1.9564
+Batch 200/1440, Loss: 1.9784
+Batch 400/1440, Loss: 2.1045
+Batch 600/1440, Loss: 1.8461
+Batch 800/1440, Loss: 1.9546
+Batch 1000/1440, Loss: 2.4555
+Batch 1200/1440, Loss: 1.8283
+Batch 1400/1440, Loss: 2.7364
+📈 Train Loss: 1.9973, Train Acc: 68.85%
+📊 Valid Acc: 45.12% (Best: 45.21%)
+⏳ Patience: 4/20
+
+=== Epoch 22/200 ===
+Batch 0/1449, Loss: 1.8805
+Batch 200/1449, Loss: 1.9809
+Batch 400/1449, Loss: 1.9317
+Batch 600/1449, Loss: 1.8221
+Batch 800/1449, Loss: 2.1220
+Batch 1000/1449, Loss: 1.8830
+Batch 1200/1449, Loss: 1.7579
+Batch 1400/1449, Loss: 2.8342
+📈 Train Loss: 1.9452, Train Acc: 70.57%
+📊 Valid Acc: 45.57% (Best: 45.21%)
+✨ New best validation accuracy!
+
+=== Epoch 23/200 ===
+Batch 0/1458, Loss: 1.7529
+Batch 200/1458, Loss: 2.0751
+Batch 400/1458, Loss: 1.9663
+Batch 600/1458, Loss: 1.7801
+Batch 800/1458, Loss: 1.9909
+Batch 1000/1458, Loss: 1.9296
+Batch 1200/1458, Loss: 2.0642
+Batch 1400/1458, Loss: 2.5190
+📈 Train Loss: 1.8890, Train Acc: 72.37%
+📊 Valid Acc: 45.08% (Best: 45.57%)
+⏳ Patience: 1/20
+
+=== Epoch 24/200 ===
+Batch 0/1467, Loss: 1.8015
+Batch 200/1467, Loss: 1.7682
+Batch 400/1467, Loss: 1.9701
+Batch 600/1467, Loss: 1.7841
+Batch 800/1467, Loss: 1.7002
+Batch 1000/1467, Loss: 2.0165
+Batch 1200/1467, Loss: 2.0338
+Batch 1400/1467, Loss: 2.1516
+📈 Train Loss: 1.8425, Train Acc: 73.77%
+📊 Valid Acc: 45.25% (Best: 45.57%)
+⏳ Patience: 2/20
+
+=== Epoch 25/200 ===
+Batch 0/1476, Loss: 1.7142
+Batch 200/1476, Loss: 1.8208
+Batch 400/1476, Loss: 1.5923
+Batch 600/1476, Loss: 1.8156
+Batch 800/1476, Loss: 2.0368
+Batch 1000/1476, Loss: 1.8487
+Batch 1200/1476, Loss: 1.5300
+Batch 1400/1476, Loss: 2.0815
+📈 Train Loss: 1.7915, Train Acc: 75.53%
+📊 Valid Acc: 43.79% (Best: 45.57%)
+⏳ Patience: 3/20
+
+=== Epoch 26/200 ===
+Batch 0/1485, Loss: 1.8804
+Batch 200/1485, Loss: 1.7749
+Batch 400/1485, Loss: 1.7046
+Batch 600/1485, Loss: 1.8468
+Batch 800/1485, Loss: 1.5930
+Batch 1000/1485, Loss: 1.7814
+Batch 1200/1485, Loss: 1.4585
+Batch 1400/1485, Loss: 2.0315
+📈 Train Loss: 1.7535, Train Acc: 77.02%
+📊 Valid Acc: 43.35% (Best: 45.57%)
+⏳ Patience: 4/20
+
+=== Epoch 27/200 ===
+Batch 0/1494, Loss: 1.6538
+Batch 200/1494, Loss: 1.6423
+Batch 400/1494, Loss: 1.8723
+Batch 600/1494, Loss: 1.6113
+Batch 800/1494, Loss: 1.5470
+Batch 1000/1494, Loss: 1.6410
+Batch 1200/1494, Loss: 1.9585
+Batch 1400/1494, Loss: 2.3468
+📈 Train Loss: 1.7096, Train Acc: 78.52%
+📊 Valid Acc: 44.73% (Best: 45.57%)
+⏳ Patience: 5/20
+
+=== Epoch 28/200 ===
+Batch 0/1503, Loss: 1.5426
+Batch 200/1503, Loss: 1.7506
+Batch 400/1503, Loss: 1.6248
+Batch 600/1503, Loss: 1.4504
+Batch 800/1503, Loss: 1.6214
+Batch 1000/1503, Loss: 1.4243
+Batch 1200/1503, Loss: 1.7722
+Batch 1400/1503, Loss: 1.7137
+📈 Train Loss: 1.6706, Train Acc: 80.09%
+📊 Valid Acc: 44.72% (Best: 45.57%)
+⏳ Patience: 6/20
+
+=== Epoch 29/200 ===
+Batch 0/1512, Loss: 1.8100
+Batch 200/1512, Loss: 1.4625
+Batch 400/1512, Loss: 1.8145
+Batch 600/1512, Loss: 1.4508
+Batch 800/1512, Loss: 1.7023
+Batch 1000/1512, Loss: 1.6252
+Batch 1200/1512, Loss: 1.5795
+Batch 1400/1512, Loss: 1.9594
+📈 Train Loss: 1.6364, Train Acc: 81.15%
+📊 Valid Acc: 44.09% (Best: 45.57%)
+⏳ Patience: 7/20
+
+=== Epoch 30/200 ===
+Batch 0/1521, Loss: 1.6690
+Batch 200/1521, Loss: 1.5661
+Batch 400/1521, Loss: 1.6130
+Batch 600/1521, Loss: 1.5477
+Batch 800/1521, Loss: 1.6174
+Batch 1000/1521, Loss: 1.6143
+Batch 1200/1521, Loss: 1.7149
+Batch 1400/1521, Loss: 1.6343
+📈 Train Loss: 1.5974, Train Acc: 82.46%
+📊 Valid Acc: 44.86% (Best: 45.57%)
+⏳ Patience: 8/20
+
+=== Epoch 31/200 ===
+Batch 0/1530, Loss: 1.7339
+Batch 200/1530, Loss: 1.5102
+Batch 400/1530, Loss: 1.6128
+Batch 600/1530, Loss: 1.6132
+Batch 800/1530, Loss: 1.5867
+Batch 1000/1530, Loss: 1.4683
+Batch 1200/1530, Loss: 1.3107
+Batch 1400/1530, Loss: 1.6176
+📈 Train Loss: 1.5664, Train Acc: 83.60%
+📊 Valid Acc: 45.20% (Best: 45.57%)
+⏳ Patience: 9/20
+
+=== Epoch 32/200 ===
+Batch 0/1539, Loss: 1.7950
+Batch 200/1539, Loss: 1.3479
+Batch 400/1539, Loss: 1.4490
+Batch 600/1539, Loss: 1.5000
+Batch 800/1539, Loss: 1.5241
+Batch 1000/1539, Loss: 1.5424
+Batch 1200/1539, Loss: 1.5059
+Batch 1400/1539, Loss: 1.6019
+📈 Train Loss: 1.5402, Train Acc: 84.58%
+📊 Valid Acc: 44.65% (Best: 45.57%)
+⏳ Patience: 10/20
+
+=== Epoch 33/200 ===
+Batch 0/1548, Loss: 1.8092
+Batch 200/1548, Loss: 1.3371
+Batch 400/1548, Loss: 1.3742
+Batch 600/1548, Loss: 1.5390
+Batch 800/1548, Loss: 1.3901
+Batch 1000/1548, Loss: 1.4823
+Batch 1200/1548, Loss: 1.5162
+Batch 1400/1548, Loss: 1.6274
+📈 Train Loss: 1.5112, Train Acc: 85.72%
+📊 Valid Acc: 44.55% (Best: 45.57%)
+⏳ Patience: 11/20
+
+=== Epoch 34/200 ===
+Batch 0/1557, Loss: 1.7942
+Batch 200/1557, Loss: 1.5441
+Batch 400/1557, Loss: 1.5050
+Batch 600/1557, Loss: 1.6980
+Batch 800/1557, Loss: 1.4863
+Batch 1000/1557, Loss: 1.4050
+Batch 1200/1557, Loss: 1.3721
+Batch 1400/1557, Loss: 1.5218
+📈 Train Loss: 1.4886, Train Acc: 86.44%
+📊 Valid Acc: 44.46% (Best: 45.57%)
+⏳ Patience: 12/20
+
+=== Epoch 35/200 ===
+Batch 0/1566, Loss: 1.6049
+Batch 200/1566, Loss: 1.5770
+Batch 400/1566, Loss: 1.3112
+Batch 600/1566, Loss: 1.4276
+Batch 800/1566, Loss: 1.4409
+Batch 1000/1566, Loss: 1.3487
+Batch 1200/1566, Loss: 1.4921
+Batch 1400/1566, Loss: 1.5029
+📈 Train Loss: 1.4670, Train Acc: 87.30%
+📊 Valid Acc: 43.39% (Best: 45.57%)
+⏳ Patience: 13/20
+
+=== Epoch 36/200 ===
+Batch 0/1575, Loss: 1.5491
+Batch 200/1575, Loss: 1.5910
+Batch 400/1575, Loss: 1.3649
+Batch 600/1575, Loss: 1.4144
+Batch 800/1575, Loss: 1.3255
+Batch 1000/1575, Loss: 1.4282
+Batch 1200/1575, Loss: 1.5356
+Batch 1400/1575, Loss: 1.4458
+📈 Train Loss: 1.4400, Train Acc: 88.35%
+📊 Valid Acc: 43.94% (Best: 45.57%)
+⏳ Patience: 14/20
+
+=== Epoch 37/200 ===
+Batch 0/1584, Loss: 1.6300
+Batch 200/1584, Loss: 1.4824
+Batch 400/1584, Loss: 1.4190
+Batch 600/1584, Loss: 1.4974
+Batch 800/1584, Loss: 1.2829
+Batch 1000/1584, Loss: 1.3723
+Batch 1200/1584, Loss: 1.2447
+Batch 1400/1584, Loss: 1.3533
+📈 Train Loss: 1.4219, Train Acc: 88.86%
+📊 Valid Acc: 44.23% (Best: 45.57%)
+⏳ Patience: 15/20
+
+=== Epoch 38/200 ===
+Batch 0/1593, Loss: 1.9070
+Batch 200/1593, Loss: 1.3863
+Batch 400/1593, Loss: 1.3752
+Batch 600/1593, Loss: 1.2322
+Batch 800/1593, Loss: 1.3348
+Batch 1000/1593, Loss: 1.4696
+Batch 1200/1593, Loss: 1.2737
+Batch 1400/1593, Loss: 1.5069
+📈 Train Loss: 1.4094, Train Acc: 89.46%
+📊 Valid Acc: 42.57% (Best: 45.57%)
+⏳ Patience: 16/20
+
+=== Epoch 39/200 ===
+Batch 0/1602, Loss: 1.8366
+Batch 200/1602, Loss: 1.3469
+Batch 400/1602, Loss: 1.2999
+Batch 600/1602, Loss: 1.2745
+Batch 800/1602, Loss: 1.2393
+Batch 1000/1602, Loss: 1.5455
+Batch 1200/1602, Loss: 1.2989
+Batch 1400/1602, Loss: 1.3327
+Batch 1600/1602, Loss: 2.7931
+📈 Train Loss: 1.3889, Train Acc: 90.19%
+📊 Valid Acc: 43.40% (Best: 45.57%)
+⏳ Patience: 17/20
+
+=== Epoch 40/200 ===
+Batch 0/1611, Loss: 1.5649
+Batch 200/1611, Loss: 1.2889
+Batch 400/1611, Loss: 1.3141
+Batch 600/1611, Loss: 1.2021
+Batch 800/1611, Loss: 1.2155
+Batch 1000/1611, Loss: 1.2969
+Batch 1200/1611, Loss: 1.2732
+Batch 1400/1611, Loss: 1.3936
+Batch 1600/1611, Loss: 2.8321
+📈 Train Loss: 1.3719, Train Acc: 90.66%
+📊 Valid Acc: 43.90% (Best: 45.57%)
+⏳ Patience: 18/20
+
+=== Epoch 41/200 ===
+Batch 0/1620, Loss: 1.3418
+Batch 200/1620, Loss: 1.3415
+Batch 400/1620, Loss: 1.2918
+Batch 600/1620, Loss: 1.3408
+Batch 800/1620, Loss: 1.3243
+Batch 1000/1620, Loss: 1.3675
+Batch 1200/1620, Loss: 1.2933
+Batch 1400/1620, Loss: 1.3233
+Batch 1600/1620, Loss: 2.1567
+📈 Train Loss: 1.3581, Train Acc: 91.08%
+📊 Valid Acc: 44.00% (Best: 45.57%)
+⏳ Patience: 19/20
+
+=== Epoch 42/200 ===
+Batch 0/1629, Loss: 1.4661
+Batch 200/1629, Loss: 1.3369
+Batch 400/1629, Loss: 1.2801
+Batch 600/1629, Loss: 1.3868
+Batch 800/1629, Loss: 1.2362
+Batch 1000/1629, Loss: 1.3402
+Batch 1200/1629, Loss: 1.3226
+Batch 1400/1629, Loss: 1.2141
+Batch 1600/1629, Loss: 2.2214
+📈 Train Loss: 1.3430, Train Acc: 91.72%
+/home/student/tqz/CurBench/curbench/trainers/image_classifier.py:157: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  self.net.load_state_dict(torch.load(net_file, map_location='cuda:0'))
+📊 Valid Acc: 44.35% (Best: 45.57%)
+⏳ Patience: 20/20
+
+🛑 Early stopping triggered at epoch 42
+Restoring best model (Valid Acc: 45.57%)
+
+================================================================================
+📊 Final Evaluation
+================================================================================
+
+  0%|          | 0/200 [00:00<?, ?it/s]  0%|          | 1/200 [00:00<00:57,  3.48it/s]  7%|▋         | 14/200 [00:00<00:04, 45.36it/s] 14%|█▍        | 28/200 [00:00<00:02, 75.13it/s] 21%|██        | 42/200 [00:00<00:01, 94.60it/s] 30%|██▉       | 59/200 [00:00<00:01, 116.95it/s] 38%|███▊      | 77/200 [00:00<00:00, 134.70it/s] 48%|████▊     | 95/200 [00:00<00:00, 147.43it/s] 56%|█████▋    | 113/200 [00:01<00:00, 155.98it/s] 66%|██████▌   | 131/200 [00:01<00:00, 162.44it/s] 74%|███████▍  | 149/200 [00:01<00:00, 166.36it/s] 84%|████████▎ | 167/200 [00:01<00:00, 167.33it/s] 92%|█████████▏| 184/200 [00:01<00:00, 168.04it/s]100%|██████████| 200/200 [00:01<00:00, 124.80it/s]
+  0%|          | 0/200 [00:00<?, ?it/s]  0%|          | 1/200 [00:00<00:57,  3.46it/s]  8%|▊         | 15/200 [00:00<00:03, 47.95it/s] 14%|█▍        | 28/200 [00:00<00:02, 73.99it/s] 22%|██▎       | 45/200 [00:00<00:01, 103.34it/s] 31%|███       | 62/200 [00:00<00:01, 122.86it/s] 40%|███▉      | 79/200 [00:00<00:00, 135.98it/s] 48%|████▊     | 96/200 [00:00<00:00, 145.99it/s] 57%|█████▋    | 114/200 [00:01<00:00, 153.84it/s] 66%|██████▌   | 131/200 [00:01<00:00, 151.24it/s] 74%|███████▎  | 147/200 [00:01<00:00, 151.97it/s] 82%|████████▎ | 165/200 [00:01<00:00, 159.64it/s] 92%|█████████▏| 183/200 [00:01<00:00, 164.42it/s]100%|██████████| 200/200 [00:01<00:00, 122.23it/s]
+2025-10-15 11:45:31	Valid Data =  10000  Best Valid Acc = 0.6434
+2025-10-15 11:45:31	Test Data  =  10000  Final Test Acc = 0.4954
+
+✅ Training completed!
+
+📈 Best Validation Accuracy: 45.57%
+
+🛡️  Anti-Overfitting Techniques Applied:
+  ✓ Label Smoothing (α=0.1)
+  ✓ Early Stopping (patience=20)
+  ✓ Faster to Full Data (E_sched=0.3)
+  ✓ Smaller Blocks (size=2000)
+  ✓ Higher Initial Coverage (p0=0.7)
+  ✓ Per-Class Curriculum with Interleaving

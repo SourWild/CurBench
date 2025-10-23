@@ -8,30 +8,37 @@ from ..backbones.vision import get_net
 from ..utils import set_random, create_log_dir, get_logger
 
 
-
 class ImageClassifier():
     def __init__(self, data_name, net_name, gpu_index, num_epochs, random_seed, algorithm_name, 
-                 data_prepare, model_prepare, data_curriculum, model_curriculum, loss_curriculum):
+                 data_prepare, model_prepare, data_curriculum, model_curriculum, loss_curriculum,
+                 data_folder=None):   # ✅ 新增参数 data_folder
+
         self.random_seed = random_seed
         self.data_prepare = data_prepare
         self.model_prepare = model_prepare
         self.data_curriculum = data_curriculum
         self.model_curriculum = model_curriculum
         self.loss_curriculum = loss_curriculum
+        self.data_folder = data_folder  # ✅ 保存路径信息
 
         set_random(self.random_seed)
-        self._init_dataloader(data_name)
+        self._init_dataloader(data_name, self.data_folder)  # ✅ 传入真实路径
         self._init_model(net_name, gpu_index, num_epochs)
         self._init_logger(algorithm_name, data_name, net_name, num_epochs, random_seed)
 
 
-    def _init_dataloader(self, data_name):
+    def _init_dataloader(self, data_name, data_folder=None):  # ✅ 新增 data_folder 参数
         # standard:  'cifar10'
         # noise:     'cifar10-noise-0.4', 
         # imbalance: 'cifar10-imbalance-50'
-        self.dataset = get_dataset(data_name) # data format is tuple: (train, valid, test)
-        
+        if data_folder is not None:
+            self.dataset = get_dataset(data_name, data_folder)  # ✅ 传入 data_root
+        else:
+            self.dataset = get_dataset(data_name)
+
+        # dataset: (train, valid, test)
         train_dataset, valid_dataset, test_dataset = self.dataset
+
         self.train_loader = torch.utils.data.DataLoader(
             train_dataset, batch_size=50, shuffle=True, pin_memory=True, num_workers=4)
         self.valid_loader = torch.utils.data.DataLoader(
@@ -39,12 +46,12 @@ class ImageClassifier():
         self.test_loader = torch.utils.data.DataLoader(
             test_dataset, batch_size=50, shuffle=False, pin_memory=True, num_workers=4)
 
-        self.data_prepare(self.train_loader)                            # curriculum part
+        self.data_prepare(self.train_loader)  # curriculum part
 
 
     def _init_model(self, net_name, gpu_index, num_epochs):
         self.net = get_net(net_name, self.dataset)
-        self.device = torch.device('cuda:%d' % (gpu_index) \
+        self.device = torch.device('cuda:%d' % (gpu_index)
             if torch.cuda.is_available() else 'cpu')
         self.net.to(self.device)
 
@@ -53,12 +60,11 @@ class ImageClassifier():
         self.optimizer = torch.optim.Adam(self.net.parameters(), lr=0.0001)
         self.lr_scheduler = torch.optim.lr_scheduler.ConstantLR(self.optimizer, factor=1.0)
 
-        self.model_prepare(self.net, self.device, self.epochs,          # curriculum part
+        self.model_prepare(self.net, self.device, self.epochs,
             self.criterion, self.optimizer, self.lr_scheduler)
 
-    
-    def _init_logger(self, algorithm_name, data_name, 
-                     net_name, num_epochs, random_seed):
+
+    def _init_logger(self, algorithm_name, data_name, net_name, num_epochs, random_seed):
         self.log_interval = 1
         log_info = '%s-%s-%s-%d-%d' % (
             algorithm_name, data_name, net_name, num_epochs, random_seed)
@@ -75,8 +81,8 @@ class ImageClassifier():
             correct = 0
             train_loss = 0.0
 
-            loader = self.data_curriculum()                             # curriculum part
-            net = self.model_curriculum()                               # curriculum part
+            loader = self.data_curriculum()   # curriculum part
+            net = self.model_curriculum()     # curriculum part
 
             net.train()
             for data in tqdm(loader):
@@ -86,7 +92,7 @@ class ImageClassifier():
                 
                 self.optimizer.zero_grad()
                 outputs = net(inputs)
-                loss = self.loss_curriculum(outputs, labels, indices)   # curriculum part
+                loss = self.loss_curriculum(outputs, labels, indices)  # curriculum part
                 loss.backward()
                 self.optimizer.step()
 
@@ -106,9 +112,9 @@ class ImageClassifier():
                     best_acc = valid_acc
                     torch.save(net.state_dict(), os.path.join(self.log_dir, 'net.pkl'))
                 self.logger.info(
-                    '[%3d]  Valid Data = %6d  Acc = %.4f  Best Valid Acc = %.4f' 
+                    '[%3d]  Valid Data = %6d  Acc = %.4f  Best Valid Acc = %.4f'
                     % (epoch + 1, len(self.valid_loader.dataset), valid_acc, best_acc))
-            
+
 
     def _valid(self, loader):
         total = 0
@@ -119,7 +125,6 @@ class ImageClassifier():
             for data in tqdm(loader):
                 inputs = data[0].to(self.device)
                 labels = data[1].to(self.device)
-
                 outputs = self.net(inputs)
                 predicts = outputs.argmax(dim=1)
                 correct += predicts.eq(labels).sum().item()
@@ -151,7 +156,8 @@ class ImageClassifier():
 
 
     def _load_best_net(self, net_dir):
-        if net_dir is None: net_dir = self.log_dir
+        if net_dir is None:
+            net_dir = self.log_dir
         net_file = os.path.join(net_dir, 'net.pkl')
         assert os.path.exists(net_file), 'Assert Error: the net file does not exist'
         self.net.load_state_dict(torch.load(net_file, map_location='cuda:0'))

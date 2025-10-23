@@ -1,0 +1,65 @@
+{
+    "data": {
+        "data_root": "/home/student/CurBench/data/tiny-imagenet-200/train",
+        "val_root": "/home/student/CurBench/data/tiny-imagenet-200/val",
+        "ratings_csv": "/home/student/CurBench/tmp.csv"
+    },
+    "model": {
+        "resnet_arch": "ResNet18",
+        "image_size": 64,
+        "num_classes": 200
+    },
+    "training": {
+        "num_epochs": 80,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "weight_decay": 1e-4
+    },
+    "curriculum": {
+        "initial_window_center_pct": 5.0,
+        "window_half_pct": 10.0,
+        "epochs_per_window": 1,
+        "sigma0": 30.0,
+        "sigma_final": 1000.0,
+        "replay_ratio": 0.15
+    },
+    "output": {
+        "model_save_dir": "./resnet_checkpoints",
+        "log_dir": "./resnet_logs"
+    },
+    "advanced": {
+        "patience": 10,
+        "convergence_threshold": 0.1,
+        "smoothing_alpha": 0.3,
+        "replay_keep_ratio": 0.8,
+        "num_workers": 4,
+        "pin_memory": true
+    },
+    "architectures": {
+        "ResNet18": {
+            "description": "Lightweight, fast training",
+            "parameters": "~11M",
+            "recommended_for": "Quick experiments, limited resources"
+        },
+        "ResNet34": {
+            "description": "Balanced performance and speed",
+            "parameters": "~21M",
+            "recommended_for": "Good balance of accuracy and speed"
+        },
+        "ResNet50": {
+            "description": "Higher accuracy, more parameters",
+            "parameters": "~25M",
+            "recommended_for": "Better accuracy, sufficient resources"
+        },
+        "ResNet101": {
+            "description": "High accuracy, many parameters",
+            "parameters": "~44M",
+            "recommended_for": "Maximum accuracy, abundant resources"
+        },
+        "ResNet152": {
+            "description": "Highest accuracy, most parameters",
+            "parameters": "~60M",
+            "recommended_for": "Research, maximum performance"
+        }
+    }
+}
